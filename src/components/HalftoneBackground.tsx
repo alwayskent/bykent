@@ -3,10 +3,10 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
-// Tuning constants (ported from the original snippet).
-const GAP = 8;
+// Tuning constants (ported from the updated snippet).
+const GAP = 6;
 const RY = GAP * 0.866;
-const BASE = 1.1;
+const BASE = 2.1;
 const DOT = 2.5;
 const DUR = 2200;
 const MAXP = 420;
@@ -87,7 +87,7 @@ export default function HalftoneBackground() {
       mesh.width = W * dpr;
       mesh.height = H * dpr;
       m.setTransform(dpr, 0, 0, dpr, 0, 0);
-      m.fillStyle = `rgba(${dotCol},.2)`;
+      m.fillStyle = `rgba(${dotCol},.045)`;
       m.beginPath();
       for (let j = 0; j < rows; j++) {
         const o = (j & 1) ? GAP / 2 : 0;
@@ -263,9 +263,16 @@ export default function HalftoneBackground() {
       rafId = requestAnimationFrame(frame);
     }
 
+    // Capture phase, not bubble. `window` is the first node in the capture
+    // path, so this runs before any handler on the navbar — or on the Next.js
+    // devtools/Base UI overlays, which register their own capture-phase
+    // pointerdown listeners — can call stopPropagation() and hide the click.
+    // (A bubble-phase window listener is the LAST node in the chain and is
+    // silently killed by any stopPropagation() below it.)
+    // The `true` must be repeated identically on removeEventListener.
     window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", onPointerMove);
-    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove, true);
+    window.addEventListener("pointerdown", onPointerDown, true);
     document.addEventListener("pointerleave", onPointerLeave);
     darkMq.addEventListener("change", onSchemeChange);
 
@@ -277,8 +284,8 @@ export default function HalftoneBackground() {
       cancelAnimationFrame(rafId);
       clearTimeout(schemeTimer);
       window.removeEventListener("resize", resize);
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove, true);
+      window.removeEventListener("pointerdown", onPointerDown, true);
       document.removeEventListener("pointerleave", onPointerLeave);
       darkMq.removeEventListener("change", onSchemeChange);
       ctx.clearRect(0, 0, W, H);
@@ -288,10 +295,12 @@ export default function HalftoneBackground() {
   if (!ready) return null;
 
   return createPortal(
-    <>
-      <canvas ref={canvasRef} id="halftone-canvas" aria-hidden="true" />
-      <p id="halftone-hint">Move your cursor. Click to burst.</p>
-    </>,
+    <canvas
+      ref={canvasRef}
+      id="halftone-canvas"
+      className="-z-10"
+      aria-hidden="true"
+    />,
     document.body,
   );
 }

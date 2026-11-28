@@ -38,12 +38,13 @@ body {
      omitted so the portfolio page can scroll. */
 }
 
-/* Subtle scanline overlay, painted beneath the halftone canvas. */
+/* Subtle scanline overlay. Kept below the canvas (now at -10) so the dots
+   still paint on top of it, matching the original snippet's paint order. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -2;
+  z-index: -20;
   pointer-events: none;
   background-image: repeating-linear-gradient(
     0deg,
@@ -54,24 +55,13 @@ body::before {
 }
 
 /* --- Halftone layers (portaled into <body>) ---------------------------- */
+/* No `z-index` here: the `-z-10` utility on the element must be free to apply.
+   An unlayered ID rule would beat a Tailwind utility (which lives in
+   `@layer utilities`) and silently override it. */
 #halftone-canvas {
   position: fixed;
   inset: 0;
-  z-index: -1;
   width: 100%;
   height: 100%;
-  pointer-events: none;
-}
-
-#halftone-hint {
-  position: fixed;
-  left: 20px;
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-  z-index: -1;
-  margin: 0;
-  color: var(--ink);
-  opacity: 0.55;
-  font-family: "Courier New", ui-monospace, monospace;
-  font-size: 12px;
   pointer-events: none;
 }
