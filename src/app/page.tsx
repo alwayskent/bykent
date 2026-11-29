@@ -47,7 +47,7 @@ export default function Home() {
 
   const translations = {
     en: {
-      heroTitle: "bykent.",
+      heroTitle: "bykent",
       heroSubtitle: "Digital experiences & interfaces.",
       heroCtaWork: "View Work",
       heroCtaContact: "Get in Touch",
@@ -67,7 +67,7 @@ export default function Home() {
         "Currently open for freelance opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!",
     },
     id: {
-      heroTitle: "bykent.",
+      heroTitle: "bykent",
       heroSubtitle: "Pengalaman & antarmuka digital.",
       heroCtaWork: "Lihat Karya",
       heroCtaContact: "Hubungi Saya",
@@ -92,7 +92,13 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative z-10 flex min-h-[85vh] flex-col items-center justify-center px-4 text-center">
+      {/* id="top" is the footer's "Back to top" target. scroll-mt-20 equals
+          the wrapper's pt-20, so the hero's 80px offsetTop minus the 80px
+          scroll-margin lands exactly at 0 — the true top, not 80px short. */}
+      <section
+        id="top"
+        className="relative z-10 flex min-h-[85vh] flex-col items-center justify-center scroll-mt-20 px-4 text-center"
+      >
         <h1 className="text-6xl font-bold tracking-tighter md:text-8xl">
           {t.heroTitle}
         </h1>
@@ -119,7 +125,7 @@ export default function Home() {
 
       <section
         id="about"
-        className="relative z-10 mx-auto max-w-5xl px-6 py-24"
+        className="relative z-10 mx-auto max-w-5xl scroll-mt-20 px-6 py-24"
       >
         <div className="grid items-center gap-12 md:grid-cols-2">
           {/* Left: heading, bio, skills */}
@@ -150,7 +156,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="work" className="relative z-10 mx-auto max-w-5xl px-6 py-24">
+      <section
+        id="work"
+        className="relative z-10 mx-auto max-w-5xl scroll-mt-20 px-6 py-24"
+      >
         <h2 className="mb-12 font-mono text-3xl font-bold tracking-tighter md:text-4xl">
           {t.workTitle}
         </h2>
@@ -198,7 +207,7 @@ export default function Home() {
 
       <section
         id="contact"
-        className="relative z-10 mx-auto max-w-4xl px-6 py-32 text-center"
+        className="relative z-10 mx-auto max-w-4xl scroll-mt-20 px-6 py-32 text-center"
       >
         <h2 className="font-mono text-3xl font-bold tracking-tighter md:text-4xl">
           {t.contactTitle}

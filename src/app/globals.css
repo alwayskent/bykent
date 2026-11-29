@@ -5,6 +5,7 @@
   --bg: #d9d9d7;
   --ink: #2b2b2b;
   --dot: 62, 62, 62;
+  --pdot: 62, 62, 62;
   color-scheme: light;
 }
 
@@ -13,6 +14,7 @@
     --bg: #1c1c1b;
     --ink: #e6e6e2;
     --dot: 214, 214, 208;
+    --pdot: 214, 214, 208;
     color-scheme: dark;
   }
 }
@@ -21,6 +23,7 @@
   --bg: #1c1c1b;
   --ink: #e6e6e2;
   --dot: 214, 214, 208;
+  --pdot: 214, 214, 208;
   color-scheme: dark;
 }
 
@@ -29,6 +32,15 @@ html,
 body {
   height: 100%;
   margin: 0;
+}
+
+/* Anchor links (#about, #work, ...) glide to their target instead of jumping.
+   Gated on `no-preference` so anyone who asks for reduced motion still gets an
+   instant jump — the same signal HalftoneBackground already honours. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {

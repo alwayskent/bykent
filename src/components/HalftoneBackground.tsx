@@ -8,7 +8,7 @@ const GAP = 6;
 const RY = GAP * 0.866;
 const BASE = 2.1;
 const DOT = 2.5;
-const DUR = 2200;
+const DUR = 1800;
 const MAXP = 420;
 const MAXR = 30;
 
@@ -66,6 +66,10 @@ export default function HalftoneBackground() {
     let field = new Float32Array(0);
     let seed = new Float32Array(0);
     let dotCol = "62,62,62";
+    // Two colours on purpose: the static mesh reads `--dot`, while bursts and
+    // the cursor tail read `--pdot`. Splitting them lets the particles take a
+    // different (e.g. accent) colour without disturbing the background grid.
+    let pCol = "62,62,62";
 
     const mesh = document.createElement("canvas");
     const rings: Ring[] = [];
@@ -102,10 +106,11 @@ export default function HalftoneBackground() {
     }
 
     function readCol() {
-      const v = getComputedStyle(document.documentElement)
-        .getPropertyValue("--dot")
-        .trim();
+      const root = getComputedStyle(document.documentElement);
+      const v = root.getPropertyValue("--dot").trim();
       if (v) dotCol = v;
+      const pv = root.getPropertyValue("--pdot").trim();
+      if (pv) pCol = pv;
       if (cols) buildMesh();
     }
 
@@ -228,7 +233,9 @@ export default function HalftoneBackground() {
             }
           }
         }
-        ctx.fillStyle = `rgba(${dotCol},.6)`;
+        // Particles read `pCol` at .30 (was `dotCol` at .6): the burst now
+        // shimmers over the mesh instead of flashing against it.
+        ctx.fillStyle = `rgba(${pCol},.30)`;
         ctx.beginPath();
         for (let j2 = 0; j2 < rows; j2++) {
           const o = (j2 & 1) ? GAP / 2 : 0;
@@ -253,8 +260,8 @@ export default function HalftoneBackground() {
           return;
         }
         const rad = DOT * 0.85;
-        const alpha = 0.6 * Math.min(1, (1 - tt) / 0.4);
-        ctx.fillStyle = `rgba(${dotCol},${alpha})`;
+        const alpha = 0.3 * Math.min(1, (1 - tt) / 0.4);
+        ctx.fillStyle = `rgba(${pCol},${alpha})`;
         ctx.beginPath();
         ctx.arc(d.x, d.y, rad, 0, 6.2832);
         ctx.fill();

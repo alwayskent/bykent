@@ -19,7 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LanguageProvider>
           <HalftoneBackground />
           <Navbar />
-          {/* pt-20 clears the fixed navbar (~53px tall) so content isn't covered */}
+          {/* pt-20 clears the fixed navbar (66px tall) so content isn't covered */}
           <div className="relative z-10 pt-20">{children}</div>
         </LanguageProvider>
       </body>
