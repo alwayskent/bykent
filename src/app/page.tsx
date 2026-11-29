@@ -3,9 +3,6 @@
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/context/LanguageContext";
 
-// Shared pill styling for skill/project tags.
-const PILL =
-  "rounded-full border border-black/10 bg-black/5 px-3 py-1 font-mono text-xs text-gray-600 dark:border-white/10 dark:bg-white/5 dark:text-gray-400";
 
 
 // Project descriptions live in `translations` (keyed by title) so this array
@@ -13,23 +10,15 @@ const PILL =
 const PROJECTS = [
   {
     title: "Altair Hospital",
-    tags: ["[ Next.js ]", "[ TypeScript ]", "[ Tailwind ]"],
+    tags: ["Next.js", "TypeScript", "Tailwind"],
     liveUrl: "https://altair-hospital.vercel.app/",
+    image: "/altair.png",
   },
   {
     title: "ZorrexTour",
-    tags: ["[ React ]", "[ Node.js ]", "[ MongoDB ]"],
+    tags: ["React", "Node.js", "MongoDB"],
     liveUrl: "https://zorrextour-worldtrip.vercel.app/",
-  },
-  {
-    title: "Project Three",
-    tags: ["[ Figma ]", "[ UI/UX ]"],
-    liveUrl: null,
-  },
-  {
-    title: "Project Four",
-    tags: ["[ Python ]", "[ Data ]"],
-    liveUrl: null,
+    image: "/zorrex.png",
   },
 ] as const;
 
@@ -57,8 +46,6 @@ export default function Home() {
       projectDescriptions: {
         "Altair Hospital": "A modern healthcare platform for patient management.",
         ZorrexTour: "A travel and tour booking experience.",
-        "Project Three": "Placeholder description for your third project.",
-        "Project Four": "Placeholder description for your fourth project.",
       },
       contactTitle: "Let\u2019s Connect",
       contactSubtitle:
@@ -87,8 +74,6 @@ export default function Home() {
       projectDescriptions: {
         "Altair Hospital": "Platform kesehatan modern untuk manajemen pasien.",
         ZorrexTour: "Pengalaman pemesanan perjalanan dan tur.",
-        "Project Three": "Deskripsi placeholder untuk proyek ketiga Anda.",
-        "Project Four": "Deskripsi placeholder untuk proyek keempat Anda.",
       },
       contactTitle: "Ayo Terhubung",
       contactSubtitle:
@@ -144,23 +129,25 @@ export default function Home() {
         id="about"
         className="relative z-10 mx-auto max-w-5xl scroll-mt-20 px-6 py-24"
       >
-        <div className="relative rounded-sm border border-black/20 bg-[#f4f4f0] p-8 shadow-[6px_6px_0px_0px_rgba(43,43,43,0.2)] md:p-12 dark:border-white/20 dark:bg-[#1a1a1a] dark:shadow-[6px_6px_0px_0px_rgba(255,255,255,0.1)]">
+        <div className="relative rounded-sm border border-[#3e2a1e]/20 bg-[#e6dac6] p-8 shadow-[inset_0_0_40px_rgba(0,0,0,0.05)] md:p-12 dark:border-white/20 dark:bg-[#2a251f] dark:shadow-[inset_0_0_40px_rgba(0,0,0,0.15)]">
+          {/* Crumple / fold effect */}
+          <div className="pointer-events-none absolute inset-0 rounded-sm" style={{ backgroundImage: 'linear-gradient(135deg, rgba(0,0,0,0.03) 25%, transparent 25%), linear-gradient(225deg, rgba(0,0,0,0.03) 25%, transparent 25%), linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%), linear-gradient(315deg, rgba(255,255,255,0.05) 25%, transparent 25%)' }} />
           {/* Paper grain */}
-          <div className="pointer-events-none absolute inset-0 opacity-[0.03] mix-blend-multiply dark:mix-blend-soft-light" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%270 0 200 200%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.65%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")' }} />
+          <div className="pointer-events-none absolute inset-0 rounded-sm opacity-[0.03] mix-blend-multiply dark:mix-blend-soft-light" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%270 0 200 200%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.65%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")' }} />
 
           {/* Content */}
           <div className="relative flex flex-col items-center justify-between gap-8 md:flex-row md:gap-16">
             {/* Left: Text & Resume */}
             <div className="flex-1">
-              <h2 className="font-mono text-3xl font-bold tracking-tighter text-[#2b2b2b] md:text-4xl dark:text-gray-100">
+              <h2 className="font-mono text-3xl font-bold tracking-tighter text-[#3e2a1e] md:text-4xl dark:text-[#e6dac6]">
                 {t.aboutTitle}
               </h2>
 
-              <p className="mt-3 text-lg font-bold text-[#2b2b2b] dark:text-gray-200">
+              <p className="mt-3 text-lg font-bold text-[#3e2a1e] dark:text-[#e6dac6]">
                 {t.aboutName}
               </p>
 
-              <p className="mt-4 leading-relaxed text-[#2b2b2b]/80 dark:text-gray-400">
+              <p className="mt-4 leading-relaxed text-[#3e2a1e]/80 dark:text-[#e6dac6]/70">
                 {t.aboutBio}
               </p>
 
@@ -169,7 +156,7 @@ export default function Home() {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-block -rotate-3 border-[3px] border-black/80 px-4 py-2 font-black uppercase tracking-widest text-xl text-black/80 opacity-80 mix-blend-multiply transition-transform hover:scale-105 dark:border-white/80 dark:text-white/80 dark:mix-blend-normal"
+                className="mt-8 inline-block -rotate-3 border-[3px] border-[#8b3a3a] px-4 py-2 font-black uppercase tracking-widest text-xl text-[#8b3a3a] opacity-80 mix-blend-multiply transition-transform hover:scale-105 dark:border-[#8b3a3a] dark:text-[#8b3a3a] dark:mix-blend-normal"
               >
                 Résumé
               </a>
@@ -177,7 +164,7 @@ export default function Home() {
 
             {/* Right: Photo Stamp */}
             <div className="relative w-64 shrink-0 md:w-72">
-              <div className="rotate-2 border-[6px] border-white bg-white p-3 shadow-md dark:border-gray-700 dark:bg-gray-800">
+              <div className="rotate-2 border-[6px] border-[#fcf8f2] bg-[#fcf8f2] p-3 shadow-lg dark:border-gray-700 dark:bg-gray-800">
                 <div className="relative bg-[#e8e8e3] dark:bg-[#333]">
                   <img
                     src="/profile.jpg"
@@ -196,19 +183,19 @@ export default function Home() {
 
               {/* Postmark overlay */}
               <svg
-                className="pointer-events-none absolute -top-4 -right-4 h-28 w-28 opacity-25 dark:opacity-15"
+                className="pointer-events-none absolute -top-4 -right-4 h-28 w-28 opacity-60 dark:opacity-70"
                 viewBox="0 0 120 120"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <circle cx="60" cy="60" r="50" stroke="#2b2b2b" strokeWidth="2" strokeDasharray="6 4" />
-                <circle cx="60" cy="60" r="38" stroke="#2b2b2b" strokeWidth="1.5" />
-                <line x1="20" y1="60" x2="100" y2="60" stroke="#2b2b2b" strokeWidth="1.5" />
-                <text x="60" y="52" textAnchor="middle" fill="#2b2b2b" fontSize="8" fontFamily="monospace" fontWeight="bold">
-                  INDONESIA
+                <circle cx="60" cy="60" r="50" stroke="#8b6b55" strokeWidth="2" strokeDasharray="6 4" />
+                <circle cx="60" cy="60" r="38" stroke="#8b6b55" strokeWidth="1.5" />
+                <line x1="20" y1="60" x2="100" y2="60" stroke="#8b6b55" strokeWidth="1.5" />
+                <text x="60" y="52" textAnchor="middle" fill="#8b6b55" fontSize="6" fontFamily="monospace" fontWeight="bold">
+                  Mediterranean Sea
                 </text>
-                <text x="60" y="74" textAnchor="middle" fill="#2b2b2b" fontSize="7" fontFamily="monospace">
-                  2025.01.01
+                <text x="60" y="74" textAnchor="middle" fill="#8b6b55" fontSize="7" fontFamily="monospace">
+                  10, 03, 1960
                 </text>
               </svg>
             </div>
@@ -218,48 +205,125 @@ export default function Home() {
 
       <section
         id="work"
-        className="relative z-10 mx-auto max-w-5xl scroll-mt-20 px-6 py-24"
+        className="relative z-10 scroll-mt-20 bg-transparent py-24"
       >
-        <h2 className="mb-12 font-mono text-3xl font-bold tracking-tighter md:text-4xl">
-          Selected Work
-        </h2>
+        <div className="mx-auto max-w-5xl px-6">
+          <h2 className="mb-16 font-mono text-3xl font-bold tracking-tighter md:text-4xl">
+            {t.workTitle}
+          </h2>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {PROJECTS.map((project) => (
-            <article
-              key={project.title}
-              className="flex flex-col rounded-2xl border border-black/10 bg-white/50 p-8 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-black/50"
-            >
-              <h3 className="mb-2 text-2xl font-bold">{project.title}</h3>
+          <div className="flex flex-col gap-16 md:gap-24">
+            {PROJECTS.map((project, index) => {
+              const isEven = index % 2 === 0;
+              const stampNum = String(index + 1).padStart(2, "0");
 
-              <p className="mb-6 text-gray-600 dark:text-gray-400">
-                {t.projectDescriptions[project.title]}
-              </p>
+              return (
+                <article
+                  key={project.title}
+                  className="relative overflow-hidden rounded-sm border border-[#D9C7A3] bg-[#F1E7D1] shadow-sm dark:border-white/10 dark:bg-[#2a251f]"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(circle at 15% 85%, rgba(180,160,120,0.08) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(180,160,120,0.06) 0%, transparent 40%)",
+                  }}
+                >
+                  {/* Paper grain texture */}
+                  <div className="pointer-events-none absolute inset-0 rounded-sm opacity-[0.03] mix-blend-multiply dark:mix-blend-soft-light" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%270 0 200 200%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.65%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")' }} />
 
-              {/* mt-auto pins tags + links to the card bottom so cards of
-                  differing description lengths still line up */}
-              <div className="mt-auto flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span key={tag} className={PILL}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
+                  <div className={`flex flex-col ${isEven ? "md:flex-row" : "md:flex-row-reverse"} items-stretch`}>
+                    {/* ── Screenshot — Polaroid ── */}
+                    <div className="relative w-full p-6 md:w-1/2 md:p-8">
+                      <div
+                        className={`bg-white p-2 pb-6 shadow-sm ${isEven ? "rotate-1" : "-rotate-1"} transition-transform duration-300 hover:rotate-0 dark:bg-[#333]`}
+                      >
+                        <div className="relative aspect-video w-full overflow-hidden bg-[#C8BDAE] dark:bg-[#444]">
+                          <img
+                            src={project.image}
+                            alt={`${project.title} screenshot`}
+                            className="sepia-[.35] grayscale-[.2] contrast-125 object-cover w-full h-full"
+                            onError={(e) => {
+                              (e.currentTarget as HTMLImageElement).style.display = 'none';
+                              (e.currentTarget.nextElementSibling as HTMLElement).style.display = 'flex';
+                            }}
+                          />
+                          <div className="hidden h-full w-full items-center justify-center font-mono text-xs text-[#8A7358] dark:text-gray-500">
+                            screenshot placeholder
+                          </div>
+                        </div>
+                      </div>
+                    </div>
 
-              {project.liveUrl && (
-                <div className="mt-5 flex items-center justify-end gap-4 font-mono text-sm">
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-600 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white"
-                  >
-                    Live ↗
-                  </a>
-                </div>
-              )}
-            </article>
-          ))}
+                    {/* ── Content Side ── */}
+                    <div className="relative w-full p-6 md:w-1/2 md:p-8">
+                      {/* Decorative Stamp */}
+                      <div className="absolute top-4 right-4 z-10 flex h-20 w-16 rotate-3 items-center justify-center border-2 border-dashed border-white/50 bg-[#D4BC8B] dark:bg-[#5a4d3a]">
+                        <span className="font-mono text-2xl font-bold text-[#6B5846] dark:text-[#c4b08a]">
+                          {stampNum}
+                        </span>
+                      </div>
+                      {/* Postmark lines radiating from stamp */}
+                      <svg
+                        className="pointer-events-none absolute top-6 right-[5.5rem] z-0 h-16 w-28 opacity-25 dark:opacity-15"
+                        viewBox="0 0 112 64"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <line x1="0" y1="10" x2="112" y2="10" stroke="#6B5846" strokeWidth="1.5" />
+                        <line x1="0" y1="22" x2="112" y2="22" stroke="#6B5846" strokeWidth="1.5" />
+                        <line x1="0" y1="34" x2="112" y2="34" stroke="#6B5846" strokeWidth="1.5" />
+                        <line x1="0" y1="46" x2="112" y2="46" stroke="#6B5846" strokeWidth="1.5" />
+                        <line x1="0" y1="58" x2="112" y2="58" stroke="#6B5846" strokeWidth="1.5" />
+                        {/* Circular postmark overlay */}
+                        <circle cx="80" cy="32" r="22" stroke="#6B5846" strokeWidth="1" strokeDasharray="4 3" opacity="0.6" />
+                        <circle cx="80" cy="32" r="16" stroke="#6B5846" strokeWidth="0.75" opacity="0.4" />
+                      </svg>
+
+                      {/* Title */}
+                      <h3 className="pr-24 font-mono text-2xl font-bold text-[#3B2A20] md:text-3xl dark:text-[#EDE3D0]">
+                        {project.title}
+                      </h3>
+
+                      {/* Ruled lines */}
+                      <div className="mt-4 space-y-0">
+                        <div className="border-b border-[#3B2A20]/40 mb-2 dark:border-[#EDE3D0]/15" />
+                        <div className="border-b border-[#3B2A20]/40 mb-2 dark:border-[#EDE3D0]/15" />
+                        <div className="border-b border-[#3B2A20]/40 mb-2 dark:border-[#EDE3D0]/15" />
+                        <div className="border-b border-[#3B2A20]/40 mb-2 dark:border-[#EDE3D0]/15" />
+                      </div>
+
+                      {/* Description */}
+                      <p className="mt-4 font-mono text-sm leading-relaxed text-[#6B5846] dark:text-[#EDE3D0]/60">
+                        {t.projectDescriptions[project.title]}
+                      </p>
+
+                      {/* Tags */}
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {project.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="border border-dashed border-[#8A7358] px-3 py-1 font-mono text-xs text-[#6B5846] dark:border-[#8A7358]/50 dark:text-[#c4b08a]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* Button */}
+                      <div className="mt-6">
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block rounded-sm bg-[#9B4A4A] px-6 py-2 font-mono text-sm text-[#F1E7D1] transition-colors hover:bg-[#803c3c]"
+                        >
+                          Live ↗
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -267,18 +331,18 @@ export default function Home() {
         id="contact"
         className="relative z-10 mx-auto max-w-5xl scroll-mt-20 px-6 py-32"
       >
-        <div className="relative overflow-hidden rounded-sm border border-[#2b2b2b]/30 bg-[#e8e8e3] shadow-sm dark:border-white/20 dark:bg-[#1a1a1a]">
+        <div className="relative overflow-hidden rounded-sm border border-[#CDBB9E]/50 bg-[#EDE3D0] shadow-sm dark:border-white/20 dark:bg-[#1a1a1a]">
           {/* Paper grain overlay */}
           <div className="pointer-events-none absolute inset-0 opacity-[0.03] mix-blend-multiply dark:mix-blend-soft-light" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%270 0 200 200%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.65%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")' }} />
 
           <div className="grid gap-12 p-8 md:grid-cols-2 md:p-12">
             {/* ── Left: Links & Email ── */}
             <div className="flex flex-col justify-center">
-              <h2 className="font-mono text-3xl font-bold tracking-tighter text-[#2b2b2b] md:text-4xl dark:text-gray-100">
+              <h2 className="font-mono text-3xl font-bold tracking-tighter text-[#3B2A20] md:text-4xl dark:text-[#EDE3D0]">
                 {t.contactTitle}
               </h2>
 
-              <p className="mt-4 text-[#2b2b2b]/80 dark:text-gray-400">
+              <p className="mt-4 text-[#3B2A20]/80 dark:text-[#EDE3D0]/70">
                 {t.contactSubtitle}
               </p>
 
@@ -286,10 +350,10 @@ export default function Home() {
               <div className="mt-8 flex flex-col gap-3">
                 <a
                   href="mailto:kariimmulia@gmail.com"
-                  className="group inline-flex items-center text-xl font-bold text-[#2b2b2b] transition-transform hover:-translate-y-0.5 hover:underline dark:text-gray-100"
+                  className="group inline-flex items-center text-xl font-bold text-[#3B2A20] transition-transform hover:-translate-y-0.5 hover:text-[#9B4A4A] hover:underline dark:text-[#EDE3D0] dark:hover:text-[#9B4A4A]"
                 >
                   Gmail
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 ml-2 inline-block transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 ml-2 inline-block text-[#9B4A4A] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
                   </svg>
                 </a>
@@ -297,10 +361,10 @@ export default function Home() {
                   href="https://www.instagram.com/wannabekent?jplx=MWsxNXg5ajNqczZqbw=="
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center text-xl font-bold text-[#2b2b2b] transition-transform hover:-translate-y-0.5 hover:underline dark:text-gray-100"
+                  className="group inline-flex items-center text-xl font-bold text-[#3B2A20] transition-transform hover:-translate-y-0.5 hover:text-[#9B4A4A] hover:underline dark:text-[#EDE3D0] dark:hover:text-[#9B4A4A]"
                 >
                   Instagram
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 ml-2 inline-block transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 ml-2 inline-block text-[#9B4A4A] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
                   </svg>
                 </a>
@@ -308,10 +372,10 @@ export default function Home() {
                   href="https://www.linkedin.com/in/keyntra-kariim-175b16452/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center text-xl font-bold text-[#2b2b2b] transition-transform hover:-translate-y-0.5 hover:underline dark:text-gray-100"
+                  className="group inline-flex items-center text-xl font-bold text-[#3B2A20] transition-transform hover:-translate-y-0.5 hover:text-[#9B4A4A] hover:underline dark:text-[#EDE3D0] dark:hover:text-[#9B4A4A]"
                 >
                   LinkedIn
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 ml-2 inline-block transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 ml-2 inline-block text-[#9B4A4A] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
                   </svg>
                 </a>
@@ -319,10 +383,10 @@ export default function Home() {
                   href="https://github.com/alwayskent"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center text-xl font-bold text-[#2b2b2b] transition-transform hover:-translate-y-0.5 hover:underline dark:text-gray-100"
+                  className="group inline-flex items-center text-xl font-bold text-[#3B2A20] transition-transform hover:-translate-y-0.5 hover:text-[#9B4A4A] hover:underline dark:text-[#EDE3D0] dark:hover:text-[#9B4A4A]"
                 >
                   GitHub
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 ml-2 inline-block transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 ml-2 inline-block text-[#9B4A4A] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
                   </svg>
                 </a>
@@ -331,7 +395,7 @@ export default function Home() {
 
             {/* ── Right: Ask me anything form ── */}
             <div className="flex flex-col justify-center">
-              <h3 className="font-mono text-2xl font-bold tracking-tighter text-[#2b2b2b] md:text-3xl dark:text-gray-100">
+              <h3 className="font-mono text-2xl font-bold tracking-tighter text-[#3B2A20] md:text-3xl dark:text-[#EDE3D0]">
                 {t.formTitle}
               </h3>
 
@@ -342,7 +406,7 @@ export default function Home() {
               >
                 {/* Name */}
                 <div>
-                  <label htmlFor="contact-name" className="mb-1.5 block font-mono text-xs font-medium text-[#2b2b2b]/70 dark:text-gray-400">
+                  <label htmlFor="contact-name" className="mb-1.5 block font-mono text-xs font-medium text-[#3B2A20]/70 dark:text-[#EDE3D0]/60">
                     {t.formName}
                   </label>
                   <input
@@ -351,13 +415,13 @@ export default function Home() {
                     type="text"
                     required
                     placeholder={t.formNamePlaceholder}
-                    className="w-full rounded-sm border border-[#2b2b2b]/20 bg-white/60 px-4 py-2.5 font-mono text-sm text-[#2b2b2b] placeholder:text-[#2b2b2b]/30 focus:border-[#2b2b2b]/50 focus:outline-none dark:border-white/20 dark:bg-white/5 dark:text-gray-100 dark:placeholder:text-gray-600"
+                    className="w-full rounded-sm border border-[#CDBB9E] bg-[#F7F1E5] px-4 py-2.5 font-mono text-sm text-[#3B2A20] placeholder:text-[#CDBB9E] focus:border-[#9B4A4A] focus:ring-[#9B4A4A] focus:outline-none dark:border-white/20 dark:bg-[#2a251f] dark:text-[#EDE3D0] dark:placeholder:text-gray-600"
                   />
                 </div>
 
                 {/* Email */}
                 <div>
-                  <label htmlFor="contact-email" className="mb-1.5 block font-mono text-xs font-medium text-[#2b2b2b]/70 dark:text-gray-400">
+                  <label htmlFor="contact-email" className="mb-1.5 block font-mono text-xs font-medium text-[#3B2A20]/70 dark:text-[#EDE3D0]/60">
                     {t.formEmail}
                   </label>
                   <input
@@ -366,13 +430,13 @@ export default function Home() {
                     type="email"
                     required
                     placeholder={t.formEmailPlaceholder}
-                    className="w-full rounded-sm border border-[#2b2b2b]/20 bg-white/60 px-4 py-2.5 font-mono text-sm text-[#2b2b2b] placeholder:text-[#2b2b2b]/30 focus:border-[#2b2b2b]/50 focus:outline-none dark:border-white/20 dark:bg-white/5 dark:text-gray-100 dark:placeholder:text-gray-600"
+                    className="w-full rounded-sm border border-[#CDBB9E] bg-[#F7F1E5] px-4 py-2.5 font-mono text-sm text-[#3B2A20] placeholder:text-[#CDBB9E] focus:border-[#9B4A4A] focus:ring-[#9B4A4A] focus:outline-none dark:border-white/20 dark:bg-[#2a251f] dark:text-[#EDE3D0] dark:placeholder:text-gray-600"
                   />
                 </div>
 
                 {/* Message */}
                 <div>
-                  <label htmlFor="contact-message" className="mb-1.5 block font-mono text-xs font-medium text-[#2b2b2b]/70 dark:text-gray-400">
+                  <label htmlFor="contact-message" className="mb-1.5 block font-mono text-xs font-medium text-[#3B2A20]/70 dark:text-[#EDE3D0]/60">
                     {t.formMessage}
                   </label>
                   <textarea
@@ -381,14 +445,14 @@ export default function Home() {
                     required
                     rows={5}
                     placeholder={t.formMessagePlaceholder}
-                    className="w-full resize-none rounded-sm border border-[#2b2b2b]/20 bg-white/60 px-4 py-2.5 font-mono text-sm text-[#2b2b2b] placeholder:text-[#2b2b2b]/30 focus:border-[#2b2b2b]/50 focus:outline-none dark:border-white/20 dark:bg-white/5 dark:text-gray-100 dark:placeholder:text-gray-600"
+                    className="w-full resize-none rounded-sm border border-[#CDBB9E] bg-[#F7F1E5] px-4 py-2.5 font-mono text-sm text-[#3B2A20] placeholder:text-[#CDBB9E] focus:border-[#9B4A4A] focus:ring-[#9B4A4A] focus:outline-none dark:border-white/20 dark:bg-[#2a251f] dark:text-[#EDE3D0] dark:placeholder:text-gray-600"
                   />
                 </div>
 
                 {/* Submit */}
                 <button
                   type="submit"
-                  className="mt-1 w-full rounded-sm border border-[#2b2b2b] bg-[#2b2b2b] px-6 py-3 font-mono text-sm font-bold tracking-wide text-white transition-all duration-200 hover:bg-transparent hover:text-[#2b2b2b] dark:border-white dark:bg-white dark:text-[#1a1a1a] dark:hover:bg-transparent dark:hover:text-white"
+                  className="mt-1 w-full rounded-sm border border-[#3B2A20] bg-[#3B2A20] px-6 py-3 font-mono text-sm font-bold tracking-wide text-[#EDE3D0] transition-colors duration-200 hover:bg-[#9B4A4A] hover:border-[#9B4A4A] dark:border-[#EDE3D0] dark:bg-[#EDE3D0] dark:text-[#1a1a1a] dark:hover:bg-[#9B4A4A] dark:hover:border-[#9B4A4A] dark:hover:text-[#EDE3D0]"
                 >
                   {t.formSubmit}
                 </button>
