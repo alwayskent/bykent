@@ -183,6 +183,8 @@ export default function HalftoneBackground() {
 
     function onPointerDown(e: PointerEvent) {
       if (reduce) return;
+      const t = e.target as Element | null;
+      if (t?.closest('nav') || t?.closest('header') || t?.closest('button') || t?.closest('a')) return;
       if (rings.length >= MAXR) rings.shift();
       rings.push({ x: e.clientX, y: e.clientY, t0: performance.now() });
     }

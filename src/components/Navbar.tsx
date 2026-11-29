@@ -44,15 +44,16 @@ const PILL =
   CARD;
 
 // Toggle card: compact gap and padding so the EN/ID pill stays narrow.
+// Fixed `h-10` to match the hamburger height exactly.
 const LANG_CARD =
-  "flex items-center justify-center gap-0.5 md:gap-1.5 px-1.5 md:px-2.5 py-1 text-base font-medium " +
+  "flex h-10 items-center justify-center gap-1 px-2 text-base font-medium " +
   "tracking-wide transition-shadow duration-300 " +
   CARD;
 
-// Hamburger: `md:hidden` so it never competes with the centre pill. Two-line
-// icon inside the same white card pill.
+// Hamburger: `md:hidden` so it never competes with the centre pill.
+// Fixed `h-10 w-10` square to match the language pill height exactly.
 const HAMBURGER =
-  "flex items-center justify-center px-3 py-2 transition-all duration-300 " +
+  "flex h-10 w-10 items-center justify-center transition-all duration-300 " +
   "hover:opacity-70 md:hidden " +
   CARD;
 

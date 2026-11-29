@@ -7,13 +7,6 @@ import { useLanguage } from "@/context/LanguageContext";
 const PILL =
   "rounded-full border border-black/10 bg-black/5 px-3 py-1 font-mono text-xs text-gray-600 dark:border-white/10 dark:bg-white/5 dark:text-gray-400";
 
-const SKILLS = [
-  "[ React ]",
-  "[ Next.js ]",
-  "[ TypeScript ]",
-  "[ Tailwind ]",
-  "[ Figma ]",
-];
 
 // Project descriptions live in `translations` (keyed by title) so this array
 // only carries the language-neutral parts.
@@ -56,8 +49,9 @@ export default function Home() {
       heroCtaWork: "View Work",
       heroCtaContact: "Get in Touch",
       aboutTitle: "About",
+      aboutName: "I\u2019m Keyntra Mulia Kariim",
       aboutBio:
-        "I'm a developer and designer based in Indonesia. I specialize in building clean, functional, and user-friendly digital experiences. I love bridging the gap between design and code to create things that look great and work flawlessly.",
+        "Hello there, I\u2019m a junior front-end developer and designer based in Indonesia. I specialize in building clean, functional, and user-friendly digital experiences. I love bridging the gap between design and code to create things that look great and work flawlessly.",
       aboutPhoto: "Photo Incoming",
       workTitle: "Selected Work",
       projectDescriptions: {
@@ -66,9 +60,18 @@ export default function Home() {
         "Project Three": "Placeholder description for your third project.",
         "Project Four": "Placeholder description for your fourth project.",
       },
-      contactTitle: "Let's Connect",
+      contactTitle: "Let\u2019s Connect",
       contactSubtitle:
-        "Currently open for freelance opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!",
+        "Currently open for freelance opportunities. Whether you have a question or just want to say hi, I\u2019ll try my best to get back to you!",
+      formTitle: "Ask me anything",
+      formName: "What should I call you?",
+      formNamePlaceholder: "A Human Being",
+      formEmail: "Where can I reach you?",
+      formEmailPlaceholder: "you@somewhere.com",
+      formMessage:
+        "A wild idea? A tiny question? A big mess? Bring it on.",
+      formMessagePlaceholder: "Spill the details\u2026",
+      formSubmit: "Ship it",
     },
     id: {
       heroTitle: "bykent",
@@ -76,8 +79,9 @@ export default function Home() {
       heroCtaWork: "Lihat Karya",
       heroCtaContact: "Hubungi Saya",
       aboutTitle: "Tentang",
+      aboutName: "Saya Keyntra Mulia Kariim",
       aboutBio:
-        "Saya adalah pengembang dan desainer yang berbasis di Indonesia. Saya berspesialisasi dalam membangun pengalaman digital yang bersih, fungsional, dan ramah pengguna. Saya suka menjembatani kesenjangan antara desain dan kode untuk menciptakan hal-hal yang terlihat bagus dan berfungsi sempurna.",
+        "Halo, saya adalah junior front-end developer dan desainer yang berbasis di Indonesia. Saya berspesialisasi dalam membangun pengalaman digital yang bersih, fungsional, dan ramah pengguna. Saya suka menjembatani kesenjangan antara desain dan kode untuk menciptakan hal-hal yang terlihat bagus dan berfungsi sempurna.",
       aboutPhoto: "Foto Menyusul",
       workTitle: "Karya Terpilih",
       projectDescriptions: {
@@ -89,6 +93,15 @@ export default function Home() {
       contactTitle: "Ayo Terhubung",
       contactSubtitle:
         "Saat ini terbuka untuk peluang freelance. Jika Anda memiliki pertanyaan atau sekadar ingin menyapa, saya akan berusaha membalas secepatnya!",
+      formTitle: "Tanyakan apa saja",
+      formName: "Apa panggilan Anda?",
+      formNamePlaceholder: "Seorang Manusia",
+      formEmail: "Di mana saya bisa menghubungi Anda?",
+      formEmailPlaceholder: "anda@suatu-tempat.com",
+      formMessage:
+        "Ide liar? Pertanyaan kecil? Masalah besar? Sampaikan saja.",
+      formMessagePlaceholder: "Ceritakan detailnya\u2026",
+      formSubmit: "Kirim",
     },
   };
 
@@ -132,23 +145,21 @@ export default function Home() {
         className="relative z-10 mx-auto max-w-5xl scroll-mt-20 px-6 py-24"
       >
         <div className="grid items-center gap-12 md:grid-cols-2">
-          {/* Left: heading, bio, skills */}
-          <div>
-            <h2 className="font-mono text-3xl font-bold tracking-tighter md:text-4xl">
-              About
+          {/* Left: heading, bio */}
+          <div className="relative h-full flex flex-col justify-center overflow-hidden rounded-sm border border-[#2b2b2b]/30 bg-[#e8e8e3] p-8 shadow-sm md:p-10 dark:border-white/20 dark:bg-[#1a1a1a]">
+            {/* Subtle paper grain */}
+            <div className="pointer-events-none absolute inset-0 opacity-[0.03] mix-blend-multiply dark:mix-blend-soft-light" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%270 0 200 200%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.65%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")' }} />
+            <h2 className="font-mono text-3xl font-bold tracking-tighter text-[#2b2b2b] md:text-4xl dark:text-gray-100">
+              {t.aboutTitle}
             </h2>
 
-            <p className="mt-6 text-gray-600 dark:text-gray-400">
-              {t.aboutBio}
+            <p className="mt-3 text-lg font-bold text-[#2b2b2b] dark:text-gray-200">
+              {t.aboutName}
             </p>
 
-            <ul className="mt-8 flex flex-wrap gap-2">
-              {SKILLS.map((skill) => (
-                <li key={skill} className={PILL}>
-                  {skill}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-4 text-[#2b2b2b]/80 dark:text-gray-400">
+              {t.aboutBio}
+            </p>
           </div>
 
           {/* Right: photo placeholder */}
@@ -209,35 +220,113 @@ export default function Home() {
 
       <section
         id="contact"
-        className="relative z-10 mx-auto max-w-4xl scroll-mt-20 px-6 py-32 text-center"
+        className="relative z-10 mx-auto max-w-5xl scroll-mt-20 px-6 py-32"
       >
-        <h2 className="font-mono text-3xl font-bold tracking-tighter md:text-4xl">
-          Let&apos;s Connect
-        </h2>
+        <div className="relative overflow-hidden rounded-sm border border-[#2b2b2b]/30 bg-[#e8e8e3] shadow-sm dark:border-white/20 dark:bg-[#1a1a1a]">
+          {/* Paper grain overlay */}
+          <div className="pointer-events-none absolute inset-0 opacity-[0.03] mix-blend-multiply dark:mix-blend-soft-light" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%270 0 200 200%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.65%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")' }} />
 
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-400 md:text-xl">
-          {t.contactSubtitle}
-        </p>
+          <div className="grid gap-12 p-8 md:grid-cols-2 md:p-12">
+            {/* ── Left: Links & Email ── */}
+            <div className="flex flex-col justify-center">
+              <h2 className="font-mono text-3xl font-bold tracking-tighter text-[#2b2b2b] md:text-4xl dark:text-gray-100">
+                {t.contactTitle}
+              </h2>
 
-        <a
-          href="mailto:hello@bykent.com"
-          className="mt-12 block text-3xl font-bold tracking-tighter transition-colors hover:text-blue-500 md:text-5xl"
-        >
-          hello@bykent.com
-        </a>
+              <p className="mt-4 text-[#2b2b2b]/80 dark:text-gray-400">
+                {t.contactSubtitle}
+              </p>
 
-        <div className="mt-12 flex flex-wrap justify-center gap-6">
-          {SOCIALS.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-sm text-gray-600 transition-colors hover:text-blue-500 dark:text-gray-400 dark:hover:text-blue-400"
-            >
-              {social.label}
-            </a>
-          ))}
+              {/* Email */}
+              <a
+                href="mailto:kariimmulia@gmail.com"
+                className="mt-8 block font-mono text-2xl font-bold tracking-tight text-[#2b2b2b] transition-colors hover:text-blue-600 md:text-3xl dark:text-gray-100 dark:hover:text-blue-400"
+              >
+                kariimmulia@gmail.com
+              </a>
+
+              {/* Social Links */}
+              <div className="mt-8 flex flex-wrap gap-5">
+                {SOCIALS.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-sm text-[#2b2b2b]/70 underline underline-offset-4 transition-colors hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
+                  >
+                    {social.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* ── Right: Ask me anything form ── */}
+            <div className="flex flex-col justify-center">
+              <h3 className="font-mono text-2xl font-bold tracking-tighter text-[#2b2b2b] md:text-3xl dark:text-gray-100">
+                {t.formTitle}
+              </h3>
+
+              <form
+                action="https://formspree.io/f/YOUR_FORM_ID"
+                method="POST"
+                className="mt-6 flex flex-col gap-5"
+              >
+                {/* Name */}
+                <div>
+                  <label htmlFor="contact-name" className="mb-1.5 block font-mono text-xs font-medium text-[#2b2b2b]/70 dark:text-gray-400">
+                    {t.formName}
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder={t.formNamePlaceholder}
+                    className="w-full rounded-sm border border-[#2b2b2b]/20 bg-white/60 px-4 py-2.5 font-mono text-sm text-[#2b2b2b] placeholder:text-[#2b2b2b]/30 focus:border-[#2b2b2b]/50 focus:outline-none dark:border-white/20 dark:bg-white/5 dark:text-gray-100 dark:placeholder:text-gray-600"
+                  />
+                </div>
+
+                {/* Email */}
+                <div>
+                  <label htmlFor="contact-email" className="mb-1.5 block font-mono text-xs font-medium text-[#2b2b2b]/70 dark:text-gray-400">
+                    {t.formEmail}
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder={t.formEmailPlaceholder}
+                    className="w-full rounded-sm border border-[#2b2b2b]/20 bg-white/60 px-4 py-2.5 font-mono text-sm text-[#2b2b2b] placeholder:text-[#2b2b2b]/30 focus:border-[#2b2b2b]/50 focus:outline-none dark:border-white/20 dark:bg-white/5 dark:text-gray-100 dark:placeholder:text-gray-600"
+                  />
+                </div>
+
+                {/* Message */}
+                <div>
+                  <label htmlFor="contact-message" className="mb-1.5 block font-mono text-xs font-medium text-[#2b2b2b]/70 dark:text-gray-400">
+                    {t.formMessage}
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    rows={5}
+                    placeholder={t.formMessagePlaceholder}
+                    className="w-full resize-none rounded-sm border border-[#2b2b2b]/20 bg-white/60 px-4 py-2.5 font-mono text-sm text-[#2b2b2b] placeholder:text-[#2b2b2b]/30 focus:border-[#2b2b2b]/50 focus:outline-none dark:border-white/20 dark:bg-white/5 dark:text-gray-100 dark:placeholder:text-gray-600"
+                  />
+                </div>
+
+                {/* Submit */}
+                <button
+                  type="submit"
+                  className="mt-1 w-full rounded-sm border border-[#2b2b2b] bg-[#2b2b2b] px-6 py-3 font-mono text-sm font-bold tracking-wide text-white transition-all duration-200 hover:bg-transparent hover:text-[#2b2b2b] dark:border-white dark:bg-white dark:text-[#1a1a1a] dark:hover:bg-transparent dark:hover:text-white"
+                >
+                  {t.formSubmit}
+                </button>
+              </form>
+            </div>
+          </div>
         </div>
       </section>
 
