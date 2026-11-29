@@ -144,30 +144,95 @@ export default function Home() {
         id="about"
         className="relative z-10 mx-auto max-w-5xl scroll-mt-20 px-6 py-24"
       >
-        <div className="grid items-center gap-12 md:grid-cols-2">
-          {/* Left: heading, bio */}
-          <div className="relative h-full flex flex-col justify-center overflow-hidden rounded-sm border border-[#2b2b2b]/30 bg-[#e8e8e3] p-8 shadow-sm md:p-10 dark:border-white/20 dark:bg-[#1a1a1a]">
-            {/* Subtle paper grain */}
-            <div className="pointer-events-none absolute inset-0 opacity-[0.03] mix-blend-multiply dark:mix-blend-soft-light" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%270 0 200 200%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.65%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")' }} />
-            <h2 className="font-mono text-3xl font-bold tracking-tighter text-[#2b2b2b] md:text-4xl dark:text-gray-100">
-              {t.aboutTitle}
-            </h2>
+        {/* Single Vintage Envelope */}
+        <div className="relative rounded-sm border border-black/20 bg-[#f4f4f0] p-8 shadow-lg md:p-16 dark:border-white/20 dark:bg-[#1a1a1a]">
+          {/* Paper grain */}
+          <div className="pointer-events-none absolute inset-0 opacity-[0.03] mix-blend-multiply dark:mix-blend-soft-light" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%270 0 200 200%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.65%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")' }} />
 
-            <p className="mt-3 text-lg font-bold text-[#2b2b2b] dark:text-gray-200">
-              {t.aboutName}
-            </p>
+          {/* Airmail stripe — top edge */}
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 h-3"
+            style={{ background: 'repeating-linear-gradient(90deg, #c0392b 0px, #c0392b 12px, #f4f4f0 12px, #f4f4f0 18px, #2c3e8c 18px, #2c3e8c 30px, #f4f4f0 30px, #f4f4f0 36px)' }}
+          />
+          {/* Airmail stripe — bottom edge */}
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-3"
+            style={{ background: 'repeating-linear-gradient(90deg, #c0392b 0px, #c0392b 12px, #f4f4f0 12px, #f4f4f0 18px, #2c3e8c 18px, #2c3e8c 30px, #f4f4f0 30px, #f4f4f0 36px)' }}
+          />
 
-            <p className="mt-4 text-[#2b2b2b]/80 dark:text-gray-400">
-              {t.aboutBio}
-            </p>
+          {/* Content: stamp + text */}
+          <div className="relative flex flex-col items-center gap-12 md:flex-row">
+            {/* Stamp (photo) — left */}
+            <div className="w-48 shrink-0 rotate-[-3deg] border-[6px] border-white bg-white p-3 shadow-md dark:border-gray-700 dark:bg-gray-800">
+              <div className="relative h-64 w-full bg-[#e8e8e3] dark:bg-[#333]">
+                <img
+                  src="/profile.jpg"
+                  alt="Keyntra Mulia Kariim"
+                  className="h-full w-full object-cover grayscale"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).style.display = 'none';
+                    (e.currentTarget.nextElementSibling as HTMLElement).style.display = 'flex';
+                  }}
+                />
+                <span className="absolute inset-0 hidden items-center justify-center font-mono text-xs text-gray-500 dark:text-gray-400">
+                  STAMP
+                </span>
+              </div>
+            </div>
+
+            {/* Text — right */}
+            <div className="flex-1">
+              <h2 className="font-mono text-3xl font-bold tracking-tighter text-[#2b2b2b] md:text-4xl dark:text-gray-100">
+                {t.aboutTitle}
+              </h2>
+
+              <p className="mt-3 text-lg font-bold text-[#2b2b2b] dark:text-gray-200">
+                {t.aboutName}
+              </p>
+
+              <p className="mt-4 leading-relaxed text-[#2b2b2b]/80 dark:text-gray-400">
+                {t.aboutBio}
+              </p>
+            </div>
           </div>
 
-          {/* Right: photo placeholder */}
-          <div className="flex aspect-square items-center justify-center rounded-2xl border border-black/10 bg-black/5 md:aspect-[4/5] dark:border-white/10 dark:bg-white/5">
-            <span className="font-mono text-sm text-gray-500 dark:text-gray-400">
-              {t.aboutPhoto}
-            </span>
-          </div>
+          {/* ── Clipped Resume — top right, desktop only ── */}
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute -top-6 -right-6 z-20 hidden w-48 rotate-3 rounded-sm border border-black/20 bg-[#f4f4f0] p-5 shadow-xl transition-transform hover:rotate-1 hover:scale-105 md:-top-8 md:-right-8 md:block dark:border-white/20 dark:bg-[#1a1a1a]"
+          >
+            {/* Paperclip SVG */}
+            <svg
+              className="absolute -top-4 -left-3 h-12 w-8 text-gray-400 dark:text-gray-500"
+              viewBox="0 0 32 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M16 4C10.5 4 6 8.5 6 14v20c0 3.9 3.1 7 7 7s7-3.1 7-7V16c0-2.2-1.8-4-4-4s-4 1.8-4 4v17"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            {/* Fake barcode */}
+            <div className="mt-2 flex items-end gap-[2px]">
+              {[16, 24, 12, 20, 8, 24, 16, 12, 20, 24, 8, 16, 20, 12, 24, 16, 8, 20].map((h, i) => (
+                <div
+                  key={i}
+                  className="w-[2px] bg-[#2b2b2b]/70 dark:bg-gray-400/70"
+                  style={{ height: `${h}px` }}
+                />
+              ))}
+            </div>
+
+            <p className="mt-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#2b2b2b]/80 dark:text-gray-400">
+              Résumé
+            </p>
+          </a>
         </div>
       </section>
 
@@ -237,27 +302,50 @@ export default function Home() {
                 {t.contactSubtitle}
               </p>
 
-              {/* Email */}
-              <a
-                href="mailto:kariimmulia@gmail.com"
-                className="mt-8 block font-mono text-2xl font-bold tracking-tight text-[#2b2b2b] transition-colors hover:text-blue-600 md:text-3xl dark:text-gray-100 dark:hover:text-blue-400"
-              >
-                kariimmulia@gmail.com
-              </a>
-
-              {/* Social Links */}
-              <div className="mt-8 flex flex-wrap gap-5">
-                {SOCIALS.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-mono text-sm text-[#2b2b2b]/70 underline underline-offset-4 transition-colors hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
-                  >
-                    {social.label}
-                  </a>
-                ))}
+              {/* Stacked Links */}
+              <div className="mt-8 flex flex-col gap-3">
+                <a
+                  href="mailto:kariimmulia@gmail.com"
+                  className="group inline-flex items-center text-xl font-bold text-[#2b2b2b] transition-transform hover:-translate-y-0.5 hover:underline dark:text-gray-100"
+                >
+                  Gmail
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 ml-2 inline-block transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.instagram.com/wannabekent?jplx=MWsxNXg5ajNqczZqbw=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center text-xl font-bold text-[#2b2b2b] transition-transform hover:-translate-y-0.5 hover:underline dark:text-gray-100"
+                >
+                  Instagram
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 ml-2 inline-block transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/keyntra-kariim-175b16452/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center text-xl font-bold text-[#2b2b2b] transition-transform hover:-translate-y-0.5 hover:underline dark:text-gray-100"
+                >
+                  LinkedIn
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 ml-2 inline-block transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/alwayskent"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center text-xl font-bold text-[#2b2b2b] transition-transform hover:-translate-y-0.5 hover:underline dark:text-gray-100"
+                >
+                  GitHub
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 ml-2 inline-block transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </a>
               </div>
             </div>
 
