@@ -144,43 +144,13 @@ export default function Home() {
         id="about"
         className="relative z-10 mx-auto max-w-5xl scroll-mt-20 px-6 py-24"
       >
-        {/* Single Vintage Envelope */}
-        <div className="relative rounded-sm border border-black/20 bg-[#f4f4f0] p-8 shadow-lg md:p-16 dark:border-white/20 dark:bg-[#1a1a1a]">
+        <div className="relative rounded-sm border border-black/20 bg-[#f4f4f0] p-8 shadow-[6px_6px_0px_0px_rgba(43,43,43,0.2)] md:p-12 dark:border-white/20 dark:bg-[#1a1a1a] dark:shadow-[6px_6px_0px_0px_rgba(255,255,255,0.1)]">
           {/* Paper grain */}
           <div className="pointer-events-none absolute inset-0 opacity-[0.03] mix-blend-multiply dark:mix-blend-soft-light" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%270 0 200 200%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.65%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")' }} />
 
-          {/* Airmail stripe — top edge */}
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-3"
-            style={{ background: 'repeating-linear-gradient(90deg, #c0392b 0px, #c0392b 12px, #f4f4f0 12px, #f4f4f0 18px, #2c3e8c 18px, #2c3e8c 30px, #f4f4f0 30px, #f4f4f0 36px)' }}
-          />
-          {/* Airmail stripe — bottom edge */}
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-3"
-            style={{ background: 'repeating-linear-gradient(90deg, #c0392b 0px, #c0392b 12px, #f4f4f0 12px, #f4f4f0 18px, #2c3e8c 18px, #2c3e8c 30px, #f4f4f0 30px, #f4f4f0 36px)' }}
-          />
-
-          {/* Content: stamp + text */}
-          <div className="relative flex flex-col items-center gap-12 md:flex-row">
-            {/* Stamp (photo) — left */}
-            <div className="w-48 shrink-0 rotate-[-3deg] border-[6px] border-white bg-white p-3 shadow-md dark:border-gray-700 dark:bg-gray-800">
-              <div className="relative h-64 w-full bg-[#e8e8e3] dark:bg-[#333]">
-                <img
-                  src="/profile.jpg"
-                  alt="Keyntra Mulia Kariim"
-                  className="h-full w-full object-cover grayscale"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).style.display = 'none';
-                    (e.currentTarget.nextElementSibling as HTMLElement).style.display = 'flex';
-                  }}
-                />
-                <span className="absolute inset-0 hidden items-center justify-center font-mono text-xs text-gray-500 dark:text-gray-400">
-                  STAMP
-                </span>
-              </div>
-            </div>
-
-            {/* Text — right */}
+          {/* Content */}
+          <div className="relative flex flex-col items-center justify-between gap-8 md:flex-row md:gap-16">
+            {/* Left: Text & Resume */}
             <div className="flex-1">
               <h2 className="font-mono text-3xl font-bold tracking-tighter text-[#2b2b2b] md:text-4xl dark:text-gray-100">
                 {t.aboutTitle}
@@ -193,46 +163,56 @@ export default function Home() {
               <p className="mt-4 leading-relaxed text-[#2b2b2b]/80 dark:text-gray-400">
                 {t.aboutBio}
               </p>
+
+              {/* Resume Notary Stamp */}
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-block -rotate-3 border-[3px] border-black/80 px-4 py-2 font-black uppercase tracking-widest text-xl text-black/80 opacity-80 mix-blend-multiply transition-transform hover:scale-105 dark:border-white/80 dark:text-white/80 dark:mix-blend-normal"
+              >
+                Résumé
+              </a>
+            </div>
+
+            {/* Right: Photo Stamp */}
+            <div className="relative w-64 shrink-0 md:w-72">
+              <div className="rotate-2 border-[6px] border-white bg-white p-3 shadow-md dark:border-gray-700 dark:bg-gray-800">
+                <div className="relative bg-[#e8e8e3] dark:bg-[#333]">
+                  <img
+                    src="/profile.jpg"
+                    alt="Keyntra Mulia Kariim"
+                    className="w-full h-auto object-cover grayscale"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).style.display = 'none';
+                      (e.currentTarget.nextElementSibling as HTMLElement).style.display = 'flex';
+                    }}
+                  />
+                  <span className="absolute inset-0 hidden items-center justify-center font-mono text-xs text-gray-500 dark:text-gray-400">
+                    Photo
+                  </span>
+                </div>
+              </div>
+
+              {/* Postmark overlay */}
+              <svg
+                className="pointer-events-none absolute -top-4 -right-4 h-28 w-28 opacity-25 dark:opacity-15"
+                viewBox="0 0 120 120"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle cx="60" cy="60" r="50" stroke="#2b2b2b" strokeWidth="2" strokeDasharray="6 4" />
+                <circle cx="60" cy="60" r="38" stroke="#2b2b2b" strokeWidth="1.5" />
+                <line x1="20" y1="60" x2="100" y2="60" stroke="#2b2b2b" strokeWidth="1.5" />
+                <text x="60" y="52" textAnchor="middle" fill="#2b2b2b" fontSize="8" fontFamily="monospace" fontWeight="bold">
+                  INDONESIA
+                </text>
+                <text x="60" y="74" textAnchor="middle" fill="#2b2b2b" fontSize="7" fontFamily="monospace">
+                  2025.01.01
+                </text>
+              </svg>
             </div>
           </div>
-
-          {/* ── Clipped Resume — top right, desktop only ── */}
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="absolute -top-6 -right-6 z-20 hidden w-48 rotate-3 rounded-sm border border-black/20 bg-[#f4f4f0] p-5 shadow-xl transition-transform hover:rotate-1 hover:scale-105 md:-top-8 md:-right-8 md:block dark:border-white/20 dark:bg-[#1a1a1a]"
-          >
-            {/* Paperclip SVG */}
-            <svg
-              className="absolute -top-4 -left-3 h-12 w-8 text-gray-400 dark:text-gray-500"
-              viewBox="0 0 32 48"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M16 4C10.5 4 6 8.5 6 14v20c0 3.9 3.1 7 7 7s7-3.1 7-7V16c0-2.2-1.8-4-4-4s-4 1.8-4 4v17"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
-            </svg>
-
-            {/* Fake barcode */}
-            <div className="mt-2 flex items-end gap-[2px]">
-              {[16, 24, 12, 20, 8, 24, 16, 12, 20, 24, 8, 16, 20, 12, 24, 16, 8, 20].map((h, i) => (
-                <div
-                  key={i}
-                  className="w-[2px] bg-[#2b2b2b]/70 dark:bg-gray-400/70"
-                  style={{ height: `${h}px` }}
-                />
-              ))}
-            </div>
-
-            <p className="mt-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#2b2b2b]/80 dark:text-gray-400">
-              Résumé
-            </p>
-          </a>
         </div>
       </section>
 
