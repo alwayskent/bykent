@@ -140,7 +140,7 @@ export default function Home() {
             {/* Left: Text & Resume */}
             <div className="flex-1">
               <h2 className="font-mono text-3xl font-bold tracking-tighter text-[#3e2a1e] md:text-4xl dark:text-[#e6dac6]">
-                {t.aboutTitle}
+                About
               </h2>
 
               <p className="mt-3 text-lg font-bold text-[#3e2a1e] dark:text-[#e6dac6]">
@@ -209,7 +209,7 @@ export default function Home() {
       >
         <div className="mx-auto max-w-5xl px-6">
           <h2 className="mb-16 font-mono text-3xl font-bold tracking-tighter md:text-4xl">
-            {t.workTitle}
+            Selected Work
           </h2>
 
           <div className="flex flex-col gap-16 md:gap-24">
@@ -339,7 +339,7 @@ export default function Home() {
             {/* ── Left: Links & Email ── */}
             <div className="flex flex-col justify-center">
               <h2 className="font-mono text-3xl font-bold tracking-tighter text-[#3B2A20] md:text-4xl dark:text-[#EDE3D0]">
-                {t.contactTitle}
+                Let&rsquo;s Connect
               </h2>
 
               <p className="mt-4 text-[#3B2A20]/80 dark:text-[#EDE3D0]/70">
