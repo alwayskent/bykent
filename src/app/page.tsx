@@ -21,25 +21,29 @@ const PROJECTS = [
   {
     title: "Altair Hospital",
     tags: ["[ Next.js ]", "[ TypeScript ]", "[ Tailwind ]"],
+    liveUrl: "https://altair-hospital.vercel.app/",
   },
   {
     title: "ZorrexTour",
     tags: ["[ React ]", "[ Node.js ]", "[ MongoDB ]"],
+    liveUrl: "https://zorrextour-worldtrip.vercel.app/",
   },
   {
     title: "Project Three",
     tags: ["[ Figma ]", "[ UI/UX ]"],
+    liveUrl: null,
   },
   {
     title: "Project Four",
     tags: ["[ Python ]", "[ Data ]"],
+    liveUrl: null,
   },
 ] as const;
 
 const SOCIALS = [
-  { label: "[ GitHub ]", href: "#" },
-  { label: "[ LinkedIn ]", href: "#" },
-  { label: "[ Instagram ]", href: "#" },
+  { label: "GitHub", href: "https://github.com/alwayskent" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/keyntra-kariim-175b16452/" },
+  { label: "Instagram", href: "https://www.instagram.com/wannabekent?jplx=MWsxNXg5ajNqczZqbw==" },
 ];
 
 export default function Home() {
@@ -104,7 +108,7 @@ export default function Home() {
         </h1>
 
         <p className="mt-6 font-mono text-xl text-gray-600 dark:text-gray-400 md:text-2xl">
-          {t.heroSubtitle}
+          Digital experiences &amp; interfaces.
         </p>
 
         <div className="mt-10 flex gap-4">
@@ -131,7 +135,7 @@ export default function Home() {
           {/* Left: heading, bio, skills */}
           <div>
             <h2 className="font-mono text-3xl font-bold tracking-tighter md:text-4xl">
-              {t.aboutTitle}
+              About
             </h2>
 
             <p className="mt-6 text-gray-600 dark:text-gray-400">
@@ -161,7 +165,7 @@ export default function Home() {
         className="relative z-10 mx-auto max-w-5xl scroll-mt-20 px-6 py-24"
       >
         <h2 className="mb-12 font-mono text-3xl font-bold tracking-tighter md:text-4xl">
-          {t.workTitle}
+          Selected Work
         </h2>
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -186,20 +190,18 @@ export default function Home() {
                 ))}
               </div>
 
-              <div className="mt-5 flex items-center justify-end gap-4 font-mono text-sm">
-                <a
-                  href="#"
-                  className="text-gray-600 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white"
-                >
-                  Live ↗
-                </a>
-                <a
-                  href="#"
-                  className="text-gray-600 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white"
-                >
-                  GitHub ↗
-                </a>
-              </div>
+              {project.liveUrl && (
+                <div className="mt-5 flex items-center justify-end gap-4 font-mono text-sm">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-600 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white"
+                  >
+                    Live ↗
+                  </a>
+                </div>
+              )}
             </article>
           ))}
         </div>
@@ -210,7 +212,7 @@ export default function Home() {
         className="relative z-10 mx-auto max-w-4xl scroll-mt-20 px-6 py-32 text-center"
       >
         <h2 className="font-mono text-3xl font-bold tracking-tighter md:text-4xl">
-          {t.contactTitle}
+          Let&apos;s Connect
         </h2>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-400 md:text-xl">
@@ -229,6 +231,8 @@ export default function Home() {
             <a
               key={social.label}
               href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-mono text-sm text-gray-600 transition-colors hover:text-blue-500 dark:text-gray-400 dark:hover:text-blue-400"
             >
               {social.label}

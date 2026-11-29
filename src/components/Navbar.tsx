@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 
 // Single-page anchors. These stay plain `<a>` tags on purpose: a Next.js
@@ -12,62 +13,44 @@ const LINKS = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
-// Shared hit area for everything clickable inside the cards — the three nav
-// links and the EN/ID buttons — so all five highlight with the same gray
-// rectangle. Deliberately carries NO `transition-*`: each consumer needs a
-// different one (the links and active language animate colour, the idle
-// language must animate opacity too), and two competing `transition-property`
-// rules on one element cancel each other out. `py-1`, not py-2, is what holds
-// the pill at 42px: 24 line-height + 8 link + 8 container + 2 border.
+// Shared hit area for the nav links (About, Work, Contact).
 const TAB =
-  "rounded-md px-4 py-1 hover:bg-gray-200 dark:hover:bg-gray-800";
+  "rounded-md px-4 py-1.5 transition-colors hover:bg-gray-200 dark:hover:bg-gray-800";
+
+// Smaller hit area for the EN/ID buttons so the language pill stays compact.
+const LANG_TAB =
+  "rounded-md px-2.5 py-1.5 transition-colors hover:bg-gray-200 dark:hover:bg-gray-800";
 
 // Active language: gray-900 (white in dark) + bold + underlined, so the
 // current choice is unmistakable. Inactive: muted by opacity, brightening on
 // hover.
 const ACTIVE_LANG =
-  TAB +
+  LANG_TAB +
   " text-gray-900 font-bold underline underline-offset-4 " +
   "transition-colors dark:text-white";
 const IDLE_LANG =
-  TAB + " text-gray-900 opacity-40 transition-all hover:opacity-70 dark:text-white";
+  LANG_TAB + " text-gray-900 opacity-40 transition-all hover:opacity-70 dark:text-white";
 
-// Card treatment shared by the centre pill and the language toggle, so the two
-// can never drift apart — "the same card, sized for its own contents". Sizing
-// and gaps stay per-component below.
-// Resting `shadow-sm` lifts to `shadow-md` on hover, so the whole chip reads
-// as interactive. The transition itself lives on each card below rather than
-// here: the pill and toggle only animate box-shadow, while the hamburger also
-// fades opacity — one shared `transition-property` couldn't serve both.
+// Card treatment shared by the centre pill and the language toggle.
+// Resting `shadow-sm` lifts to `shadow-md` on hover.
 const CARD =
   "rounded-lg border border-black/10 bg-white shadow-sm hover:shadow-md " +
   "dark:border-white/10 dark:bg-[#1c1c1b]";
 
-// Floating card for the section links. `hidden md:flex` supplies the display
-// (a bare `flex` would fight `hidden` — the breakpoint decides, not both).
-// Height: the links carry their own py-1 (24 line-height + 8 = 32) and the
-// container adds py-1 (8) + 2 border = 42px — identical to the toggle, so the
-// two cards sit flush. Container padding stays tight (px-3, gap-2) on purpose:
-// the links' own px-4 boxes do the spacing, which is what makes them read as
-// separate tabs instead of one solid bar.
+// Floating card for the section links (desktop only).
 const PILL =
   "absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 " +
   "items-center gap-2 px-3 py-1 text-base transition-shadow duration-300 md:flex " +
   CARD;
 
-// Toggle card: same treatment — and the same 42px box — as the pill, one
-// instance serving both views. No md: sizing variants left: `px-3 py-1` holds
-// the same shape at every width, so mobile and desktop chips match exactly.
+// Toggle card: compact gap and padding so the EN/ID pill stays narrow.
 const LANG_CARD =
-  "flex items-center justify-center gap-2 px-3 py-1 text-base font-medium " +
+  "flex items-center justify-center gap-0.5 md:gap-1.5 px-1.5 md:px-2.5 py-1 text-base font-medium " +
   "tracking-wide transition-shadow duration-300 " +
   CARD;
 
-// Hamburger: `md:hidden` so it never competes with the centre pill. The icon
-// is a fixed h-6 stack and py-2 brings the button to exactly 42px — the same
-// height as the toggle, so the two line up without nudging. `transition-all`
-// covers both its opacity fade and the card's shadow lift; `bg-current`
-// inherits the navbar's ink and so flips with the theme for free.
+// Hamburger: `md:hidden` so it never competes with the centre pill. Two-line
+// icon inside the same white card pill.
 const HAMBURGER =
   "flex items-center justify-center px-3 py-2 transition-all duration-300 " +
   "hover:opacity-70 md:hidden " +
@@ -79,26 +62,51 @@ const NAV_LINK = TAB + " text-gray-900 transition-colors dark:text-white";
 
 export default function Navbar() {
   const { language, setLanguage } = useLanguage();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastScrollY = useRef(0);
+
+  // ── Hide navbar on scroll down, show on scroll up (mobile only) ──
+  useEffect(() => {
+    const onScroll = () => {
+      // Only apply hide behaviour on mobile (< md breakpoint)
+      if (window.innerWidth >= 768) {
+        setHidden(false);
+        return;
+      }
+
+      const currentY = window.scrollY;
+
+      if (currentY > 50 && currentY > lastScrollY.current) {
+        // Scrolling down past threshold → hide
+        setHidden(true);
+        // Also close mobile menu if open
+        setMenuOpen(false);
+      } else {
+        // Scrolling up → show
+        setHidden(false);
+      }
+
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="fixed top-0 left-0 z-50 w-full bg-transparent">
-      {/* Deliberately naked: no fill, no backdrop-blur, no border. The two
-          white pills below carry all the structure, so the navbar reads as
-          floating straight over the halftone canvas instead of sitting in a
-          bar. `z-50` is unchanged — it still has to stack above page content. */}
-      {/* `relative` anchors the absolutely-centred pill to this nav, and
-          `justify-between` pins "Kent" and the toggle to the two edges. */}
+    <header
+      className={`fixed top-0 left-0 z-50 w-full bg-transparent transition-transform duration-300 ${
+        hidden ? "-translate-y-full" : "translate-y-0"
+      }`}
+    >
       <nav className="relative flex items-center justify-between gap-4 px-4 py-3 font-mono sm:px-6">
-        {/* Left: wordmark. `href="#top"` targets the Hero's id, so clicking it
-            glides back to the true top — scroll-mt-20 equals the wrapper's
-            pt-20, so the computed position lands exactly at 0. */}
+        {/* Left: wordmark */}
         <a href="#top" className="text-xl font-bold tracking-tight">
           Kent
         </a>
 
-        {/* Middle: floating pill, dead-centre regardless of how wide the
-            left and right elements are (absolute positioning takes it out of
-            the flex flow, so justify-between only distributes the other two). */}
+        {/* Middle: floating pill (desktop only) */}
         <div className={PILL}>
           {LINKS.map(({ label, href }) => (
             <a key={label} href={href} className={NAV_LINK}>
@@ -107,15 +115,9 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Right group. One wrapper serves both views: the toggle is always
-            present, and the hamburger joins it below md — giving mobile
-            [Kent] ... [EN / ID] [☰] and desktop [Kent] ... [EN / ID].
-            Sharing ONE language control instead of rendering a second
-            md:hidden copy keeps it to a single tab stop and a single
-            aria-pressed owner. `gap-4` spaces the hamburger from the toggle. */}
-        <div className="flex items-center gap-4">
-          {/* Language toggle — two buttons sharing global state.
-              Same card as the pill; `gap-2` spaces EN / ID around the slash. */}
+        {/* Right group: language toggle + hamburger */}
+        <div className="flex items-center gap-3 md:gap-4">
+          {/* Language toggle */}
           <div className={LANG_CARD}>
             <button
               type="button"
@@ -142,18 +144,60 @@ export default function Navbar() {
             </button>
           </div>
 
-          {/* Visual affordance only — the mobile menu doesn't exist yet.
-              Deliberately no aria-expanded/aria-controls: claiming a
-              disclosure state with nothing to disclose would be a lie. */}
-          <button type="button" aria-label="Menu" className={HAMBURGER}>
-            <span className="flex h-6 w-4 flex-col justify-between">
-              <span className="h-0.5 w-full bg-current" />
-              <span className="h-0.5 w-full bg-current" />
-              <span className="h-0.5 w-full bg-current" />
-            </span>
+          {/* Hamburger / Close button (mobile only) */}
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            className={HAMBURGER}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? (
+              /* X icon when open */
+              <span className="flex h-5 w-4 items-center justify-center">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                >
+                  <line x1="2" y1="2" x2="14" y2="14" />
+                  <line x1="14" y1="2" x2="2" y2="14" />
+                </svg>
+              </span>
+            ) : (
+              /* Two-line hamburger icon */
+              <span className="flex h-5 w-4 flex-col justify-center gap-1.5">
+                <span className="h-0.5 w-full bg-current" />
+                <span className="h-0.5 w-full bg-current" />
+              </span>
+            )}
           </button>
         </div>
       </nav>
+
+      {/* ── Mobile menu overlay ── */}
+      <div
+        className={`overflow-hidden transition-all duration-300 ease-in-out md:hidden ${
+          menuOpen ? "max-h-60 opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="mx-4 mb-3 flex flex-col gap-1 rounded-lg border border-black/10 bg-white p-3 font-mono shadow-md dark:border-white/10 dark:bg-[#1c1c1b]">
+          {LINKS.map(({ label, href }) => (
+            <a
+              key={label}
+              href={href}
+              onClick={() => setMenuOpen(false)}
+              className="rounded-md px-4 py-2.5 text-base text-gray-900 transition-colors hover:bg-gray-200 dark:text-white dark:hover:bg-gray-800"
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+      </div>
     </header>
   );
 }
